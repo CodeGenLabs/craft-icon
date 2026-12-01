@@ -1,0 +1,95 @@
+{
+  "project": "craft-paper",
+  "slot": "menu",
+  "concept": "don-hang",
+  "name": "Đơn hàng",
+  "palette": "ref",
+  "backdrop": {
+    "circle": {
+      "cx": 26,
+      "cy": 27,
+      "r": 18
+    },
+    "star": false
+  },
+  "layers": [
+    {
+      "id": "box",
+      "origin": "50% 100%",
+      "anim": {
+        "hover": "lift",
+        "press": "shrink",
+        "enter": "rise"
+      },
+      "shapes": [
+        {
+          "t": "rect",
+          "x": 10,
+          "y": 22,
+          "w": 28,
+          "h": 20,
+          "rx": 2,
+          "fill": "m"
+        },
+        {
+          "t": "rect",
+          "x": 10,
+          "y": 20,
+          "w": 28,
+          "h": 20,
+          "rx": 2,
+          "fill": "p"
+        },
+        {
+          "t": "rect",
+          "x": 21,
+          "y": 20,
+          "w": 6,
+          "h": 20,
+          "fill": "a1",
+          "op": 0.85
+        },
+        {
+          "t": "rect",
+          "x": 30,
+          "y": 32,
+          "w": 5,
+          "h": 4,
+          "rx": 1,
+          "fill": "k2"
+        }
+      ]
+    },
+    {
+      "id": "lid",
+      "origin": "0% 100%",
+      "anim": {
+        "hover": "lift-tilt-left",
+        "enter": "drop",
+        "enterDelay": 0.15
+      },
+      "shapes": [
+        {
+          "t": "rect",
+          "x": 8,
+          "y": 14,
+          "w": 32,
+          "h": 7,
+          "rx": 2,
+          "fill": "d"
+        },
+        {
+          "t": "rect",
+          "x": 21,
+          "y": 14,
+          "w": 6,
+          "h": 7,
+          "fill": "a1"
+        }
+      ]
+    }
+  ],
+  "id": "don-hang-menu",
+  "createdAt": "2026-12-01T08:27:03.786Z",
+  "updatedAt": "2026-12-01T08:27:03.786Z"
+}

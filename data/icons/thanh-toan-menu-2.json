@@ -1,0 +1,104 @@
+{
+  "project": "flat-calm",
+  "slot": "menu",
+  "concept": "thanh-toan",
+  "name": "Thanh toán",
+  "palette": "ok",
+  "backdrop": {
+    "circle": {
+      "cx": 26,
+      "cy": 27,
+      "r": 18
+    },
+    "star": false
+  },
+  "layers": [
+    {
+      "id": "card",
+      "origin": "50% 100%",
+      "anim": {
+        "hover": "lift-tilt",
+        "press": "shrink",
+        "enter": "rise"
+      },
+      "shapes": [
+        {
+          "t": "rect",
+          "x": 6,
+          "y": 16,
+          "w": 30,
+          "h": 20,
+          "rx": 3,
+          "fill": "m"
+        },
+        {
+          "t": "rect",
+          "x": 6,
+          "y": 14,
+          "w": 30,
+          "h": 20,
+          "rx": 3,
+          "fill": "p"
+        },
+        {
+          "t": "rect",
+          "x": 6,
+          "y": 19,
+          "w": 30,
+          "h": 4.5,
+          "fill": "d"
+        },
+        {
+          "t": "rect",
+          "x": 10,
+          "y": 26.5,
+          "w": 6,
+          "h": 4.5,
+          "rx": 1,
+          "fill": "a1"
+        },
+        {
+          "t": "rect",
+          "x": 19,
+          "y": 28,
+          "w": 11,
+          "h": 2,
+          "rx": 1,
+          "fill": "k2"
+        }
+      ]
+    },
+    {
+      "id": "coin",
+      "origin": "50% 50%",
+      "anim": {
+        "hover": "star-spin",
+        "loop": "pulse",
+        "loopOn": "hover",
+        "enter": "pop",
+        "enterDelay": 0.25
+      },
+      "shapes": [
+        {
+          "t": "circle",
+          "cx": 36,
+          "cy": 34,
+          "r": 7,
+          "fill": "a1"
+        },
+        {
+          "t": "circle",
+          "cx": 36,
+          "cy": 34,
+          "r": 4.2,
+          "fill": "none",
+          "stroke": "d",
+          "sw": 1.5
+        }
+      ]
+    }
+  ],
+  "id": "thanh-toan-menu-2",
+  "createdAt": "2026-12-01T08:27:03.834Z",
+  "updatedAt": "2026-12-01T08:27:03.834Z"
+}

@@ -1,0 +1,226 @@
+{
+  "project": "flat-calm",
+  "slot": "action",
+  "concept": "them-gio",
+  "name": "Thêm vào giỏ",
+  "palette": "peach",
+  "accent2": "green",
+  "backdrop": {
+    "circle": {
+      "cx": 26,
+      "cy": 27,
+      "r": 18
+    },
+    "star": false
+  },
+  "layers": [
+    {
+      "id": "item",
+      "origin": "50% 100%",
+      "anim": {},
+      "shapes": [
+        {
+          "t": "rect",
+          "x": 21,
+          "y": 4,
+          "w": 11,
+          "h": 9,
+          "rx": 1.5,
+          "fill": "a1"
+        },
+        {
+          "t": "rect",
+          "x": 25.5,
+          "y": 4,
+          "w": 2,
+          "h": 9,
+          "fill": "d",
+          "op": 0.5
+        }
+      ],
+      "showIn": [
+        "loading",
+        "done"
+      ],
+      "states": {
+        "loading": {
+          "enter": "drop",
+          "pose": {
+            "ty": 8
+          },
+          "dur": 0.5,
+          "delay": 0.1
+        },
+        "done": {
+          "pose": {
+            "ty": 8
+          }
+        }
+      }
+    },
+    {
+      "id": "cart",
+      "origin": "50% 100%",
+      "anim": {
+        "hover": "lift-tilt",
+        "press": "shrink"
+      },
+      "shapes": [
+        {
+          "t": "path",
+          "d": "M5 11h5l3.5 18",
+          "stroke": "k",
+          "sw": 2.6
+        },
+        {
+          "t": "path",
+          "d": "M12 18h29l-3.5 14H15z",
+          "fill": "m"
+        },
+        {
+          "t": "path",
+          "d": "M12 16h29l-3.5 14H15z",
+          "fill": "p"
+        },
+        {
+          "t": "path",
+          "d": "M20 20v6M26.5 20v6M33 20v6",
+          "stroke": "k2",
+          "sw": 2
+        },
+        {
+          "t": "circle",
+          "cx": 18,
+          "cy": 37.5,
+          "r": 3.2,
+          "fill": "d"
+        },
+        {
+          "t": "circle",
+          "cx": 35,
+          "cy": 37.5,
+          "r": 3.2,
+          "fill": "d"
+        }
+      ],
+      "states": {
+        "loading": {
+          "loop": "roll",
+          "loopDelay": 0.45
+        },
+        "error": {
+          "enter": "shake"
+        }
+      }
+    },
+    {
+      "id": "plus",
+      "origin": "50% 50%",
+      "anim": {
+        "hover": "pop"
+      },
+      "shapes": [
+        {
+          "t": "circle",
+          "cx": 38,
+          "cy": 11,
+          "r": 6,
+          "fill": "d"
+        },
+        {
+          "t": "path",
+          "d": "M38 8v6M35 11h6",
+          "stroke": "p",
+          "sw": 2.2
+        }
+      ],
+      "states": {
+        "loading": {
+          "pose": {
+            "s": 0.3
+          },
+          "show": false,
+          "dur": 0.25
+        },
+        "done": {
+          "pose": {
+            "s": 0.3
+          },
+          "show": false
+        },
+        "error": {
+          "show": false
+        }
+      }
+    },
+    {
+      "id": "check",
+      "origin": "50% 50%",
+      "anim": {},
+      "shapes": [
+        {
+          "t": "circle",
+          "cx": 38,
+          "cy": 11,
+          "r": 6.5,
+          "fill": "a2"
+        },
+        {
+          "t": "path",
+          "d": "M35 11.2l2.2 2.2 4-4.4",
+          "stroke": "p",
+          "sw": 2.2
+        }
+      ],
+      "showIn": [
+        "done"
+      ],
+      "states": {
+        "done": {
+          "enter": "pop",
+          "draw": true,
+          "delay": 0.1,
+          "drawDelay": 0.3
+        }
+      }
+    },
+    {
+      "id": "warn",
+      "origin": "50% 50%",
+      "anim": {},
+      "shapes": [
+        {
+          "t": "circle",
+          "cx": 38,
+          "cy": 11,
+          "r": 6.5,
+          "fill": "red"
+        },
+        {
+          "t": "path",
+          "d": "M38 8v3.5",
+          "stroke": "p",
+          "sw": 2.2
+        },
+        {
+          "t": "circle",
+          "cx": 38,
+          "cy": 14,
+          "r": 1.1,
+          "fill": "p"
+        }
+      ],
+      "showIn": [
+        "error"
+      ],
+      "states": {
+        "error": {
+          "enter": "pop"
+        }
+      }
+    }
+  ],
+  "id": "them-gio-action-2",
+  "createdAt": "2026-12-01T08:27:03.849Z",
+  "updatedAt": "2026-12-01T08:27:03.849Z"
+}

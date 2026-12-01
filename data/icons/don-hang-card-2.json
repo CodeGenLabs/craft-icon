@@ -1,0 +1,149 @@
+{
+  "project": "flat-calm",
+  "slot": "card",
+  "concept": "don-hang",
+  "name": "Đơn hàng",
+  "palette": "ref",
+  "backdrop": {
+    "circle": true,
+    "star": {
+      "cx": 16,
+      "cy": 18
+    }
+  },
+  "layers": [
+    {
+      "id": "big",
+      "origin": "50% 100%",
+      "anim": {
+        "hover": "lift-tilt",
+        "enter": "rise"
+      },
+      "shapes": [
+        {
+          "t": "rect",
+          "x": 22,
+          "y": 48,
+          "w": 56,
+          "h": 38,
+          "rx": 3,
+          "fill": "m"
+        },
+        {
+          "t": "rect",
+          "x": 22,
+          "y": 45,
+          "w": 56,
+          "h": 38,
+          "rx": 3,
+          "fill": "p"
+        },
+        {
+          "t": "rect",
+          "x": 45,
+          "y": 45,
+          "w": 10,
+          "h": 38,
+          "fill": "a1",
+          "op": 0.85
+        },
+        {
+          "t": "rect",
+          "x": 18,
+          "y": 38,
+          "w": 64,
+          "h": 9,
+          "rx": 2,
+          "fill": "d"
+        },
+        {
+          "t": "rect",
+          "x": 45,
+          "y": 38,
+          "w": 10,
+          "h": 9,
+          "fill": "a1"
+        },
+        {
+          "t": "rect",
+          "x": 61,
+          "y": 68,
+          "w": 12,
+          "h": 7,
+          "rx": 1.5,
+          "fill": "k2"
+        }
+      ]
+    },
+    {
+      "id": "small",
+      "origin": "50% 100%",
+      "anim": {
+        "hover": "lift-tilt-left",
+        "enter": "drop",
+        "enterDelay": 0.2
+      },
+      "shapes": [
+        {
+          "t": "rect",
+          "x": 62,
+          "y": 22,
+          "w": 28,
+          "h": 18,
+          "rx": 2,
+          "fill": "m"
+        },
+        {
+          "t": "rect",
+          "x": 62,
+          "y": 19,
+          "w": 28,
+          "h": 18,
+          "rx": 2,
+          "fill": "p"
+        },
+        {
+          "t": "rect",
+          "x": 73,
+          "y": 19,
+          "w": 6,
+          "h": 18,
+          "fill": "a2"
+        }
+      ],
+      "transform": "rotate(8 76 30)"
+    },
+    {
+      "id": "tag",
+      "origin": "0% 0%",
+      "anim": {
+        "hover": "ring",
+        "enter": "swing-in",
+        "enterDelay": 0.35
+      },
+      "shapes": [
+        {
+          "t": "path",
+          "d": "M84 47l6 9",
+          "stroke": "k",
+          "sw": 1.6
+        },
+        {
+          "t": "polygon",
+          "points": "88,56 100,56 104,60.5 100,65 88,65",
+          "fill": "a1"
+        },
+        {
+          "t": "circle",
+          "cx": 92,
+          "cy": 60.5,
+          "r": 1.5,
+          "fill": "face"
+        }
+      ]
+    }
+  ],
+  "id": "don-hang-card-2",
+  "createdAt": "2026-12-01T08:27:03.845Z",
+  "updatedAt": "2026-12-01T08:27:03.845Z"
+}

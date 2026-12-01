@@ -1,0 +1,208 @@
+{
+  "project": "craft-paper",
+  "slot": "card",
+  "concept": "thanh-toan",
+  "name": "Thanh toán",
+  "palette": "ok",
+  "backdrop": {
+    "circle": true,
+    "star": {
+      "cx": 16,
+      "cy": 18
+    }
+  },
+  "layers": [
+    {
+      "id": "terminal",
+      "origin": "50% 100%",
+      "anim": {
+        "hover": "lift-tilt-left",
+        "enter": "rise",
+        "enterDelay": 0.1
+      },
+      "shapes": [
+        {
+          "t": "rect",
+          "x": 66,
+          "y": 30,
+          "w": 34,
+          "h": 52,
+          "rx": 6,
+          "fill": "m"
+        },
+        {
+          "t": "rect",
+          "x": 66,
+          "y": 27,
+          "w": 34,
+          "h": 52,
+          "rx": 6,
+          "fill": "d"
+        },
+        {
+          "t": "rect",
+          "x": 71,
+          "y": 32,
+          "w": 24,
+          "h": 15,
+          "rx": 2,
+          "fill": "p"
+        },
+        {
+          "t": "path",
+          "d": "M77 39.5l3 3 6-6",
+          "stroke": "d",
+          "sw": 2.4,
+          "draw": true,
+          "drawDelay": 0.6
+        },
+        {
+          "t": "rect",
+          "x": 72,
+          "y": 52,
+          "w": 5,
+          "h": 4.5,
+          "rx": 1,
+          "fill": "p",
+          "op": 0.85
+        },
+        {
+          "t": "rect",
+          "x": 80.5,
+          "y": 52,
+          "w": 5,
+          "h": 4.5,
+          "rx": 1,
+          "fill": "p",
+          "op": 0.85
+        },
+        {
+          "t": "rect",
+          "x": 89,
+          "y": 52,
+          "w": 5,
+          "h": 4.5,
+          "rx": 1,
+          "fill": "p",
+          "op": 0.85
+        },
+        {
+          "t": "rect",
+          "x": 72,
+          "y": 60,
+          "w": 5,
+          "h": 4.5,
+          "rx": 1,
+          "fill": "p",
+          "op": 0.85
+        },
+        {
+          "t": "rect",
+          "x": 80.5,
+          "y": 60,
+          "w": 5,
+          "h": 4.5,
+          "rx": 1,
+          "fill": "p",
+          "op": 0.85
+        },
+        {
+          "t": "rect",
+          "x": 89,
+          "y": 60,
+          "w": 5,
+          "h": 4.5,
+          "rx": 1,
+          "fill": "p",
+          "op": 0.85
+        }
+      ]
+    },
+    {
+      "id": "card",
+      "origin": "50% 100%",
+      "anim": {
+        "hover": "lift-tilt",
+        "enter": "rise"
+      },
+      "shapes": [
+        {
+          "t": "rect",
+          "x": 14,
+          "y": 40,
+          "w": 50,
+          "h": 32,
+          "rx": 4,
+          "fill": "m"
+        },
+        {
+          "t": "rect",
+          "x": 14,
+          "y": 37,
+          "w": 50,
+          "h": 32,
+          "rx": 4,
+          "fill": "p"
+        },
+        {
+          "t": "rect",
+          "x": 14,
+          "y": 44,
+          "w": 50,
+          "h": 6,
+          "fill": "d"
+        },
+        {
+          "t": "rect",
+          "x": 20,
+          "y": 55,
+          "w": 9,
+          "h": 7,
+          "rx": 1.5,
+          "fill": "a1"
+        },
+        {
+          "t": "rect",
+          "x": 33,
+          "y": 57,
+          "w": 20,
+          "h": 3,
+          "rx": 1.5,
+          "fill": "k2"
+        }
+      ],
+      "transform": "rotate(-10 40 55)"
+    },
+    {
+      "id": "coin",
+      "origin": "50% 50%",
+      "anim": {
+        "hover": "star-spin",
+        "loop": "float",
+        "enter": "pop",
+        "enterDelay": 0.35
+      },
+      "shapes": [
+        {
+          "t": "circle",
+          "cx": 56,
+          "cy": 20,
+          "r": 7.5,
+          "fill": "a1"
+        },
+        {
+          "t": "circle",
+          "cx": 56,
+          "cy": 20,
+          "r": 4.6,
+          "fill": "none",
+          "stroke": "d",
+          "sw": 1.6
+        }
+      ]
+    }
+  ],
+  "id": "thanh-toan-card",
+  "createdAt": "2026-12-01T08:27:03.795Z",
+  "updatedAt": "2026-12-01T08:27:03.795Z"
+}

@@ -1,0 +1,25 @@
+{
+  "project": "line-minimal",
+  "slot": "toolbar",
+  "concept": "yeu-thich",
+  "name": "Yêu thích",
+  "layers": [
+    {
+      "id": "heart",
+      "origin": "50% 50%",
+      "anim": {
+        "hover": "pop",
+        "press": "shrink"
+      },
+      "shapes": [
+        {
+          "t": "path",
+          "d": "M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 7.5 2.8C19.5 15.4 12 20 12 20z"
+        }
+      ]
+    }
+  ],
+  "id": "yeu-thich-toolbar-3",
+  "createdAt": "2026-12-01T08:27:03.875Z",
+  "updatedAt": "2026-12-01T08:27:03.875Z"
+}

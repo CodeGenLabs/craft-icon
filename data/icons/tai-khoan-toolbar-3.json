@@ -1,0 +1,39 @@
+{
+  "project": "line-minimal",
+  "slot": "toolbar",
+  "concept": "tai-khoan",
+  "name": "Tài khoản",
+  "layers": [
+    {
+      "id": "head",
+      "origin": "50% 100%",
+      "anim": {
+        "hover": "lift"
+      },
+      "shapes": [
+        {
+          "t": "circle",
+          "cx": 12,
+          "cy": 8,
+          "r": 3.6
+        }
+      ]
+    },
+    {
+      "id": "body",
+      "origin": "50% 50%",
+      "anim": {
+        "press": "shrink"
+      },
+      "shapes": [
+        {
+          "t": "path",
+          "d": "M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6"
+        }
+      ]
+    }
+  ],
+  "id": "tai-khoan-toolbar-3",
+  "createdAt": "2026-12-01T08:27:03.872Z",
+  "updatedAt": "2026-12-01T08:27:03.872Z"
+}

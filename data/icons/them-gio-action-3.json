@@ -1,0 +1,129 @@
+{
+  "project": "line-minimal",
+  "slot": "action",
+  "concept": "them-gio",
+  "name": "Thêm vào giỏ",
+  "accent2": "green",
+  "layers": [
+    {
+      "id": "item",
+      "origin": "50% 100%",
+      "anim": {},
+      "shapes": [
+        {
+          "t": "rect",
+          "x": 10.5,
+          "y": 2.5,
+          "w": 5,
+          "h": 4,
+          "rx": 0.8,
+          "stroke": "d"
+        }
+      ],
+      "showIn": [
+        "loading"
+      ],
+      "states": {
+        "loading": {
+          "enter": "drop",
+          "pose": {
+            "ty": 5.5
+          },
+          "dur": 0.45,
+          "delay": 0.1
+        },
+        "done": {
+          "pose": {
+            "ty": 5.5
+          }
+        }
+      }
+    },
+    {
+      "id": "cart",
+      "origin": "50% 100%",
+      "anim": {
+        "hover": "slide-right",
+        "press": "shrink"
+      },
+      "shapes": [
+        {
+          "t": "path",
+          "d": "M2.5 3.5h2.2l2.2 10.6a1.6 1.6 0 0 0 1.6 1.3h8a1.6 1.6 0 0 0 1.6-1.2L20 7.5H5.6"
+        },
+        {
+          "t": "circle",
+          "cx": 9,
+          "cy": 19.5,
+          "r": 1.4
+        },
+        {
+          "t": "circle",
+          "cx": 17,
+          "cy": 19.5,
+          "r": 1.4
+        }
+      ],
+      "states": {
+        "loading": {
+          "loop": "roll",
+          "loopDelay": 0.4
+        },
+        "error": {
+          "enter": "shake"
+        }
+      }
+    },
+    {
+      "id": "plus",
+      "origin": "50% 50%",
+      "anim": {},
+      "shapes": [
+        {
+          "t": "path",
+          "d": "M13 9v4.5M10.8 11.2h4.4"
+        }
+      ],
+      "states": {
+        "loading": {
+          "show": false,
+          "pose": {
+            "s": 0.4
+          },
+          "dur": 0.2
+        },
+        "done": {
+          "show": false
+        },
+        "error": {
+          "show": false
+        }
+      }
+    },
+    {
+      "id": "check",
+      "origin": "50% 50%",
+      "anim": {},
+      "shapes": [
+        {
+          "t": "path",
+          "d": "M10.3 11.3l2 2 3.4-3.6",
+          "stroke": "a2"
+        }
+      ],
+      "showIn": [
+        "done"
+      ],
+      "states": {
+        "done": {
+          "draw": true,
+          "delay": 0.2
+        }
+      }
+    }
+  ],
+  "viewBox": "0 0 24 24",
+  "id": "them-gio-action-3",
+  "createdAt": "2026-12-01T08:27:03.896Z",
+  "updatedAt": "2026-12-01T08:27:03.896Z"
+}

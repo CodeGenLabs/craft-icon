@@ -1,0 +1,41 @@
+{
+  "project": "line-minimal",
+  "slot": "toolbar",
+  "concept": "xoa",
+  "name": "Xoá",
+  "layers": [
+    {
+      "id": "can",
+      "origin": "50% 50%",
+      "anim": {
+        "press": "shrink"
+      },
+      "shapes": [
+        {
+          "t": "path",
+          "d": "M6 8.5l1 11a1.5 1.5 0 0 0 1.5 1.4h7a1.5 1.5 0 0 0 1.5-1.4l1-11"
+        },
+        {
+          "t": "path",
+          "d": "M10 11.5v6M14 11.5v6"
+        }
+      ]
+    },
+    {
+      "id": "lid",
+      "origin": "0% 100%",
+      "anim": {
+        "hover": "tilt-left"
+      },
+      "shapes": [
+        {
+          "t": "path",
+          "d": "M4 6.5h16M9.5 6.5v-2h5v2"
+        }
+      ]
+    }
+  ],
+  "id": "xoa-toolbar-3",
+  "createdAt": "2026-12-01T08:27:03.877Z",
+  "updatedAt": "2026-12-01T08:27:03.877Z"
+}

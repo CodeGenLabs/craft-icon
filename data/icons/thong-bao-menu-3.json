@@ -1,0 +1,30 @@
+{
+  "project": "line-minimal",
+  "slot": "menu",
+  "concept": "thong-bao",
+  "name": "Thông báo",
+  "viewBox": "0 0 24 24",
+  "layers": [
+    {
+      "id": "bell",
+      "origin": "50% 0%",
+      "anim": {
+        "hover": "ring",
+        "press": "shrink"
+      },
+      "shapes": [
+        {
+          "t": "path",
+          "d": "M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"
+        },
+        {
+          "t": "path",
+          "d": "M10 21h4"
+        }
+      ]
+    }
+  ],
+  "id": "thong-bao-menu-3",
+  "createdAt": "2026-12-01T08:27:03.893Z",
+  "updatedAt": "2026-12-01T08:27:03.893Z"
+}

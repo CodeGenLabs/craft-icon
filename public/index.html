@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>craft-icon studio</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='4' y='7' width='22' height='20' rx='4' fill='%23b4d0ef'/%3E%3Crect x='4' y='4' width='22' height='20' rx='4' fill='%23fffaf0' stroke='%233b6ea8' stroke-width='2'/%3E%3Cpath d='M24 2l1.5 4.5L30 8l-4.5 1.5L24 14l-1.5-4.5L18 8l4.5-1.5z' fill='%23f2c14e'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <b>craft-icon</b>
+      <label class="proj"><span class="sr">Project</span><select class="input" id="proj"></select></label>
+      <button class="btn btn-sm" id="btn-new-proj" title="Tạo phong cách cho website mới">+ Project</button>
+      <span class="sync" id="sync" title="Tự cập nhật khi AI tạo icon qua MCP"><i></i>MCP sync</span>
+    </div>
+    <div class="actions">
+      <button class="btn" id="btn-new">+ Icon mới</button>
+      <button class="btn" id="btn-dup">Nhân bản</button>
+      <button class="btn btn-danger" id="btn-del">Xoá</button>
+      <button class="btn btn-pri" id="btn-save">Lưu <kbd>Ctrl S</kbd></button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="lib">
+      <div class="lib-hd">
+        <h2>Thư viện</h2>
+        <span id="lib-count" class="muted"></span>
+      </div>
+      <div class="chips" id="slot-filter" role="group" aria-label="Lọc theo slot"></div>
+      <input id="lib-search" class="input" type="search" placeholder="Tìm icon / concept…" />
+      <div id="lib-list" class="lib-list"></div>
+    </aside>
+
+    <section class="stage">
+      <div class="stage-bar">
+        <div class="seg" role="group" aria-label="Chế độ xem">
+          <button class="seg-b is-on" data-bg="light">Sáng</button>
+          <button class="seg-b" data-bg="dark">Tối</button>
+        </div>
+        <label class="chk"><input type="checkbox" id="hold-hover" /> Giữ hover</label>
+        <label class="chk" id="busy-wrap"><input type="checkbox" id="hold-busy" /> Đang tải (busy)</label>
+        <button class="btn btn-sm" id="btn-replay">↻ Phát lại</button>
+        <div class="seg" id="state-bar" role="group" aria-label="Trạng thái icon" hidden></div>
+        <span class="slot-badge" id="slot-badge"></span>
+        <span class="dirty" id="dirty" hidden>● Chưa lưu</span>
+      </div>
+
+      <div class="stage-main" id="stage-main">
+        <div class="ctx" id="ctx"></div>
+        <div class="sizes" id="sizes"></div>
+      </div>
+
+      <div class="rows">
+        <section>
+          <h3>Concept “<span id="concept-name"></span>” trên các slot</h3>
+          <p class="hint">Cùng một hình ảnh, mức chi tiết giảm dần theo slot. Bấm để mở.</p>
+          <div class="concept-row" id="concept-row"></div>
+        </section>
+        <section>
+          <h3>Cùng slot trong project — kiểm tra độ đồng đều</h3>
+          <div class="sib-row" id="sib-row"></div>
+        </section>
+      </div>
+    </section>
+
+    <aside class="insp">
+      <div class="tabs" role="tablist">
+        <button class="tab is-on" data-tab="design" role="tab">Thiết kế</button>
+        <button class="tab" data-tab="json" role="tab">JSON</button>
+        <button class="tab" data-tab="style" role="tab">Phong cách</button>
+        <button class="tab" data-tab="export" role="tab">Xuất</button>
+        <button class="tab" data-tab="ai" role="tab">AI / MCP</button>
+      </div>
+
+      <div class="pane" data-pane="design">
+        <ul id="lint" class="lint"></ul>
+        <label class="fld"><span>Tên</span><input class="input" id="f-name" /></label>
+        <div class="row2">
+          <label class="fld"><span>Concept (ý nghĩa)</span><input class="input" id="f-concept" placeholder="vd: inbox" /></label>
+          <label class="fld"><span>Slot</span><select class="input" id="f-slot"></select></label>
+        </div>
+        <div class="fld" id="f-palette-wrap"><span>Bảng màu</span><div class="swatches" id="f-palette"></div></div>
+        <div class="row2" id="f-acc-wrap">
+          <label class="fld"><span>Accent 1</span><div class="acc"><select class="input" id="f-a1"></select><input type="color" id="f-a1c" /></div></label>
+          <label class="fld"><span>Accent 2</span><div class="acc"><select class="input" id="f-a2"></select><input type="color" id="f-a2c" /></div></label>
+        </div>
+        <div class="toggles" id="f-bd-wrap">
+          <label class="chk"><input type="checkbox" id="f-circle" /> Vòng tròn nền</label>
+          <label class="chk"><input type="checkbox" id="f-star" /> Sao lấp lánh</label>
+        </div>
+        <p class="hint" id="mode-hint"></p>
+        <div class="layers-hd"><h3>Layer</h3><button class="btn btn-sm" id="btn-add-layer">+ Layer</button></div>
+        <p class="hint">Mỗi phần chuyển động là một layer (vd: nắp thùng rác, mũi tên, huy hiệu).</p>
+        <div id="layers"></div>
+      </div>
+
+      <div class="pane" data-pane="json" hidden>
+        <p class="hint">Sửa trực tiếp spec, preview cập nhật ngay khi JSON hợp lệ.</p>
+        <textarea id="json" class="code" spellcheck="false"></textarea>
+      </div>
+
+      <div class="pane" data-pane="style" hidden>
+        <p class="hint">Phong cách áp cho <b>mọi icon</b> của project — đổi ở đây là cả bộ đổi theo.</p>
+        <label class="fld"><span>Tên project</span><input class="input" id="s-name" /></label>
+        <label class="fld"><span>Mô tả</span><input class="input" id="s-desc" /></label>
+        <div class="row2">
+          <label class="fld"><span>Render (menu/card/hero)</span><select class="input" id="s-render"></select></label>
+          <label class="fld"><span>Chuyển động</span><select class="input" id="s-motion"></select></label>
+        </div>
+        <div class="row2">
+          <label class="fld"><span>Toolbar</span><select class="input" id="s-r-toolbar"></select></label>
+          <label class="fld"><span>Button</span><select class="input" id="s-r-button"></select></label>
+        </div>
+        <div class="row2">
+          <label class="fld"><span>Độ dày nét</span><input class="input" type="number" step="0.25" min="1" max="3" id="s-stroke" /></label>
+          <label class="fld"><span>Palette mặc định</span><select class="input" id="s-palette"></select></label>
+        </div>
+        <div class="toggles">
+          <label class="chk"><input type="checkbox" id="s-texture" /> Vân giấy</label>
+          <label class="chk"><input type="checkbox" id="s-shadow" /> Bóng lệch</label>
+        </div>
+        <label class="fld"><span>Ghi chú phong cách (AI đọc)</span><textarea class="input" rows="3" id="s-notes" placeholder="vd: thân thiện, bo tròn, màu pastel, đối tượng học sinh"></textarea></label>
+        <button class="btn btn-pri" id="s-save">Lưu phong cách</button>
+      </div>
+
+      <div class="pane" data-pane="export" hidden>
+        <div class="seg seg-wrap" id="ex-fmt">
+          <button class="seg-b is-on" data-fmt="svg">SVG</button>
+          <button class="seg-b" data-fmt="html">HTML+CSS</button>
+          <button class="seg-b" data-fmt="react">React</button>
+          <button class="seg-b" data-fmt="vue">Vue</button>
+          <button class="seg-b" data-fmt="bundle">Web component (project)</button>
+        </div>
+        <p class="hint" id="ex-hint"></p>
+        <textarea id="ex-code" class="code" readonly spellcheck="false"></textarea>
+        <div class="ex-actions">
+          <button class="btn btn-pri" id="ex-copy">Sao chép</button>
+          <button class="btn" id="ex-dl">Tải file</button>
+          <button class="btn" id="ex-png">Tải PNG</button>
+        </div>
+      </div>
+
+      <div class="pane" data-pane="ai" hidden>
+        <h3>Cho AI tạo icon trực tiếp</h3>
+        <p class="hint">MCP server ghi icon vào thư viện này — studio tự cập nhật khi AI lưu.</p>
+        <p><b>Claude Code</b> (dự án đã có <code>.mcp.json</code>), hoặc thêm cho mọi dự án:</p>
+        <pre class="code-sm" id="mcp-cc"></pre>
+        <p><b>Claude Desktop / Cursor</b> — thêm vào file cấu hình MCP:</p>
+        <pre class="code-sm" id="mcp-json"></pre>
+        <p><b>Ví dụ prompt:</b></p>
+        <pre class="code-sm" id="mcp-prompt"></pre>
+      </div>
+    </aside>
+  </main>
+
+  <dialog id="dlg-new" class="dlg">
+    <form method="dialog" id="form-new">
+      <h3>Icon mới</h3>
+      <label class="fld"><span>Tên</span><input class="input" name="name" required placeholder="vd: Hộp thư" /></label>
+      <label class="fld"><span>Concept</span><input class="input" name="concept" placeholder="để trống = theo tên" /></label>
+      <label class="fld"><span>Slot</span><select class="input" name="slot" id="new-slot"></select></label>
+      <div class="dlg-actions"><button class="btn" value="cancel" formnovalidate>Huỷ</button><button class="btn btn-pri" value="ok">Tạo</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="dlg-proj" class="dlg">
+    <form method="dialog" id="form-proj">
+      <h3>Project mới (phong cách website)</h3>
+      <label class="fld"><span>Tên</span><input class="input" name="name" required placeholder="vd: Shop ABC" /></label>
+      <label class="fld"><span>Render</span><select class="input" name="render" id="np-render"></select></label>
+      <label class="fld"><span>Chuyển động</span><select class="input" name="motion" id="np-motion"></select></label>
+      <div class="dlg-actions"><button class="btn" value="cancel" formnovalidate>Huỷ</button><button class="btn btn-pri" value="ok">Tạo</button></div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

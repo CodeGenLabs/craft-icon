@@ -1,0 +1,37 @@
+{
+  "project": "craft-paper",
+  "slot": "toolbar",
+  "concept": "gio-hang",
+  "name": "Giỏ hàng",
+  "layers": [
+    {
+      "id": "cart",
+      "origin": "50% 100%",
+      "anim": {
+        "hover": "slide-right",
+        "press": "shrink"
+      },
+      "shapes": [
+        {
+          "t": "path",
+          "d": "M2.5 3.5h2.2l2.2 10.6a1.6 1.6 0 0 0 1.6 1.3h8a1.6 1.6 0 0 0 1.6-1.2L20 7.5H5.6"
+        },
+        {
+          "t": "circle",
+          "cx": 9,
+          "cy": 19.5,
+          "r": 1.4
+        },
+        {
+          "t": "circle",
+          "cx": 17,
+          "cy": 19.5,
+          "r": 1.4
+        }
+      ]
+    }
+  ],
+  "id": "gio-hang-toolbar",
+  "createdAt": "2026-12-01T08:27:03.760Z",
+  "updatedAt": "2026-12-01T08:27:03.760Z"
+}

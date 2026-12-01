@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>craft-icon demo</title>
+  <link rel="icon" href="data:," />
+  <style>
+    :root { --bg: #f3efe6; --panel: #fffcf5; --ink: #23212c; --muted: #6b6576; --hover: #f1ebde; --pri: #3b6ea8; }
+    @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #17161c; --panel: #201f27; --ink: #f1eee8; --muted: #a39eb0; --hover: #2a2932; --pri: #7fa9e0; } }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 600 15px/1.4 system-ui, sans-serif; display: flex; gap: 24px; padding: 24px 16px; flex-wrap: wrap; }
+    nav { width: 230px; background: var(--panel); border-radius: 18px; padding: 10px; display: flex; flex-direction: column; gap: 2px; box-shadow: 0 0 0 1px #0000000f; align-self: flex-start; }
+    nav a { display: flex; align-items: center; gap: 12px; padding: 6px 10px; border-radius: 12px; color: inherit; text-decoration: none; }
+    nav a:hover, nav a[aria-current] { background: var(--hover); }
+    main { flex: 1; min-width: 280px; display: grid; gap: 18px; align-content: start; }
+    h1 { margin: 0; font-size: 24px; }
+    h2 { margin: 0 0 8px; font-size: 15px; color: var(--muted); }
+    p { margin: 0; color: var(--muted); font-weight: 500; }
+    .projects { display: flex; gap: 6px; flex-wrap: wrap; }
+    .projects a { padding: 5px 12px; border-radius: 99px; background: var(--panel); color: var(--ink); text-decoration: none; box-shadow: 0 0 0 1px #00000014; font-size: 13px; }
+    .projects a[aria-current] { background: var(--ink); color: var(--bg); }
+    .bar { display: inline-flex; gap: 2px; padding: 5px; border-radius: 12px; background: var(--panel); box-shadow: 0 0 0 1px #0000000f; color: var(--ink); }
+    .tb { width: 34px; height: 34px; border: 0; border-radius: 8px; background: none; color: inherit; display: grid; place-items: center; cursor: pointer; }
+    .tb:hover { background: var(--hover); }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .b { display: inline-flex; gap: 8px; align-items: center; border: 0; border-radius: 10px; padding: 9px 16px; font: inherit; cursor: pointer; background: var(--panel); color: var(--ink); box-shadow: inset 0 0 0 1px #00000018; }
+    .b.pri { background: var(--pri); color: #fff; box-shadow: none; }
+    .b[aria-busy="true"] { opacity: .85; }
+    .act { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 14px; border-radius: 16px; background: var(--panel); box-shadow: 0 0 0 1px #0000000f; border: 0; font: inherit; color: var(--ink); cursor: pointer; min-width: 130px; }
+    .act small { color: var(--muted); font-weight: 600; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; }
+    .card { background: var(--panel); border-radius: 16px; padding: 14px; text-decoration: none; color: inherit; display: flex; flex-direction: column; gap: 8px; box-shadow: 0 0 0 1px #0000000f; transition: transform .2s; }
+    .card:hover { transform: translateY(-3px) rotate(-.6deg); }
+  </style>
+</head>
+<body>
+  <nav id="menu" aria-label="Menu demo"></nav>
+  <main>
+    <h1>craft-icon demo</h1>
+    <div class="projects" id="projects"></div>
+    <p>Một concept, nhiều variant: <code>&lt;craft-icon name="gio-hang" variant="toolbar"&gt;</code>. Hover / bấm giữ trên nút, item menu, thẻ đều kích hoạt animation.</p>
+    <section><h2>Toolbar</h2><div class="bar" id="toolbar" role="toolbar" aria-label="Toolbar"></div></section>
+    <section><h2>Button (bấm để bật/tắt aria-busy)</h2><div class="row" id="buttons"></div></section>
+    <section><h2>Action 3 trạng thái — bấm để chạy init → loading → done (giữ Shift khi bấm để thử lỗi)</h2><div class="row" id="actions"></div></section>
+    <section><h2>Card</h2><div class="grid" id="grid"></div></section>
+  </main>
+  <script>
+    const project = new URLSearchParams(location.search).get('project') || 'craft-paper';
+    fetch('/api/projects').then((r) => r.json()).then((ps) => {
+      document.getElementById('projects').innerHTML = ps.map((p) => `<a href="?project=${p.id}" ${p.id === project ? 'aria-current="page"' : ''}>${p.name}</a>`).join('');
+    });
+    const s = document.createElement('script');
+    s.src = `/api/bundle.js?project=${encodeURIComponent(project)}`;
+    s.onload = () => {
+      const icons = customElements.get('craft-icon').icons;
+      const names = Object.keys(icons);
+      const label = (id) => Object.values(icons[id])[0].label;
+      const has = (id, v) => !!icons[id][v];
+      const fill = (id, html) => { document.getElementById(id).innerHTML = html; };
+      fill('menu', names.filter((id) => has(id, 'menu')).map((id, i) => `<a href="#" ${i === 0 ? 'aria-current="page"' : ''}><craft-icon name="${id}" variant="menu"></craft-icon>${label(id)}</a>`).join(''));
+      fill('toolbar', names.filter((id) => has(id, 'toolbar')).map((id) => `<button class="tb" title="${label(id)}"><craft-icon name="${id}" variant="toolbar"></craft-icon></button>`).join(''));
+      fill('buttons', names.filter((id) => has(id, 'button')).map((id, i) => `<button class="b ${i === 0 ? 'pri' : ''}" onclick="this.setAttribute('aria-busy', this.getAttribute('aria-busy') !== 'true')"><craft-icon name="${id}" variant="button"></craft-icon>${label(id)}</button>`).join(''));
+      fill('actions', names.filter((id) => has(id, 'action')).map((id) => `<button class="act" data-act="${id}"><craft-icon name="${id}" variant="action" size="56"></craft-icon>${label(id)}<small>init</small></button>`).join(''));
+      fill('grid', names.filter((id) => has(id, 'card')).map((id) => `<a href="#" class="card"><craft-icon name="${id}" variant="card" size="140"></craft-icon>${label(id)}</a>`).join(''));
+      document.querySelectorAll('main section').forEach((sec) => { if (!sec.querySelector('craft-icon')) sec.hidden = true; });
+      document.querySelectorAll('[data-act]').forEach((btn) => {
+        const icon = btn.querySelector('craft-icon');
+        icon.addEventListener('statechange', (e) => { btn.querySelector('small').textContent = e.detail; });
+        btn.addEventListener('click', (e) => {
+          if (icon.state !== 'init') return;
+          const fail = e.shiftKey;
+          // giả lập gọi API 1.6s
+          icon.run(new Promise((ok, no) => setTimeout(fail ? no : ok, 1600)));
+        });
+      });
+    };
+    document.head.appendChild(s);
+  </script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "craft-icon": {
+      "command": "node",
+      "args": ["mcp/server.js"]
+    }
+  }
+}

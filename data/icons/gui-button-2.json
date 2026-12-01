@@ -1,0 +1,27 @@
+{
+  "project": "flat-calm",
+  "slot": "button",
+  "concept": "gui",
+  "name": "Gửi",
+  "layers": [
+    {
+      "id": "plane",
+      "origin": "50% 50%",
+      "anim": {
+        "hover": "fly-out",
+        "press": "shrink",
+        "loop": "drift-x",
+        "loopOn": "busy"
+      },
+      "shapes": [
+        {
+          "t": "path",
+          "d": "M20.5 3.5L10.5 13.5M20.5 3.5l-6.3 17-3.7-7-7-3.7z"
+        }
+      ]
+    }
+  ],
+  "id": "gui-button-2",
+  "createdAt": "2026-12-01T08:27:03.829Z",
+  "updatedAt": "2026-12-01T08:27:03.829Z"
+}

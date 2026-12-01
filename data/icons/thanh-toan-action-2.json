@@ -1,0 +1,309 @@
+{
+  "project": "flat-calm",
+  "slot": "action",
+  "concept": "thanh-toan",
+  "name": "Thanh toán",
+  "palette": "ok",
+  "accent2": "green",
+  "backdrop": {
+    "circle": {
+      "cx": 26,
+      "cy": 27,
+      "r": 18
+    },
+    "star": false
+  },
+  "layers": [
+    {
+      "id": "terminal",
+      "origin": "50% 100%",
+      "anim": {
+        "press": "shrink"
+      },
+      "shapes": [
+        {
+          "t": "rect",
+          "x": 20,
+          "y": 14,
+          "w": 22,
+          "h": 31,
+          "rx": 4,
+          "fill": "m"
+        },
+        {
+          "t": "rect",
+          "x": 20,
+          "y": 12,
+          "w": 22,
+          "h": 31,
+          "rx": 4,
+          "fill": "d"
+        },
+        {
+          "t": "rect",
+          "x": 23.5,
+          "y": 15.5,
+          "w": 15,
+          "h": 9,
+          "rx": 1.5,
+          "fill": "p"
+        },
+        {
+          "t": "rect",
+          "x": 24,
+          "y": 28,
+          "w": 3.5,
+          "h": 3,
+          "rx": 0.8,
+          "fill": "p",
+          "op": 0.85
+        },
+        {
+          "t": "rect",
+          "x": 29.5,
+          "y": 28,
+          "w": 3.5,
+          "h": 3,
+          "rx": 0.8,
+          "fill": "p",
+          "op": 0.85
+        },
+        {
+          "t": "rect",
+          "x": 35,
+          "y": 28,
+          "w": 3.5,
+          "h": 3,
+          "rx": 0.8,
+          "fill": "p",
+          "op": 0.85
+        },
+        {
+          "t": "rect",
+          "x": 24,
+          "y": 33.5,
+          "w": 3.5,
+          "h": 3,
+          "rx": 0.8,
+          "fill": "p",
+          "op": 0.85
+        },
+        {
+          "t": "rect",
+          "x": 29.5,
+          "y": 33.5,
+          "w": 3.5,
+          "h": 3,
+          "rx": 0.8,
+          "fill": "p",
+          "op": 0.85
+        },
+        {
+          "t": "rect",
+          "x": 35,
+          "y": 33.5,
+          "w": 3.5,
+          "h": 3,
+          "rx": 0.8,
+          "fill": "p",
+          "op": 0.85
+        }
+      ],
+      "states": {
+        "error": {
+          "enter": "shake"
+        }
+      }
+    },
+    {
+      "id": "dot1",
+      "origin": "50% 50%",
+      "anim": {},
+      "shapes": [
+        {
+          "t": "circle",
+          "cx": 27,
+          "cy": 20,
+          "r": 1.3,
+          "fill": "k"
+        }
+      ],
+      "showIn": [
+        "loading"
+      ],
+      "states": {
+        "loading": {
+          "loop": "blink",
+          "loopDelay": 0.3,
+          "delay": 0.3
+        }
+      }
+    },
+    {
+      "id": "dot2",
+      "origin": "50% 50%",
+      "anim": {},
+      "shapes": [
+        {
+          "t": "circle",
+          "cx": 31,
+          "cy": 20,
+          "r": 1.3,
+          "fill": "k"
+        }
+      ],
+      "showIn": [
+        "loading"
+      ],
+      "states": {
+        "loading": {
+          "loop": "blink",
+          "loopDelay": 0.48,
+          "delay": 0.3
+        }
+      }
+    },
+    {
+      "id": "dot3",
+      "origin": "50% 50%",
+      "anim": {},
+      "shapes": [
+        {
+          "t": "circle",
+          "cx": 35,
+          "cy": 20,
+          "r": 1.3,
+          "fill": "k"
+        }
+      ],
+      "showIn": [
+        "loading"
+      ],
+      "states": {
+        "loading": {
+          "loop": "blink",
+          "loopDelay": 0.6599999999999999,
+          "delay": 0.3
+        }
+      }
+    },
+    {
+      "id": "ok",
+      "origin": "50% 50%",
+      "anim": {},
+      "shapes": [
+        {
+          "t": "path",
+          "d": "M27.5 20.2l2.5 2.5 5-5",
+          "stroke": "a2",
+          "sw": 2.2
+        }
+      ],
+      "showIn": [
+        "done"
+      ],
+      "states": {
+        "done": {
+          "draw": true,
+          "delay": 0.15
+        }
+      }
+    },
+    {
+      "id": "card",
+      "origin": "50% 100%",
+      "anim": {
+        "hover": "slide-right"
+      },
+      "shapes": [
+        {
+          "t": "rect",
+          "x": 4,
+          "y": 23,
+          "w": 22,
+          "h": 15,
+          "rx": 2,
+          "fill": "m"
+        },
+        {
+          "t": "rect",
+          "x": 4,
+          "y": 21,
+          "w": 22,
+          "h": 15,
+          "rx": 2,
+          "fill": "p"
+        },
+        {
+          "t": "rect",
+          "x": 4,
+          "y": 24.5,
+          "w": 22,
+          "h": 3.5,
+          "fill": "d"
+        },
+        {
+          "t": "rect",
+          "x": 7,
+          "y": 30,
+          "w": 5,
+          "h": 3.5,
+          "rx": 0.8,
+          "fill": "a1"
+        }
+      ],
+      "transform": "rotate(-12 15 30)",
+      "states": {
+        "loading": {
+          "pose": {
+            "tx": 14,
+            "ty": 3
+          },
+          "dur": 0.4
+        },
+        "done": {
+          "pose": {
+            "tx": 14,
+            "ty": 3
+          },
+          "show": false,
+          "delay": 0.1
+        },
+        "error": {
+          "enter": "shake"
+        }
+      }
+    },
+    {
+      "id": "err",
+      "origin": "50% 50%",
+      "anim": {},
+      "shapes": [
+        {
+          "t": "path",
+          "d": "M31 17v3.6",
+          "stroke": "red",
+          "sw": 2.2
+        },
+        {
+          "t": "circle",
+          "cx": 31,
+          "cy": 22.6,
+          "r": 1.1,
+          "fill": "red"
+        }
+      ],
+      "showIn": [
+        "error"
+      ],
+      "states": {
+        "error": {
+          "enter": "pop"
+        }
+      }
+    }
+  ],
+  "id": "thanh-toan-action-2",
+  "createdAt": "2026-12-01T08:27:03.850Z",
+  "updatedAt": "2026-12-01T08:27:03.850Z"
+}

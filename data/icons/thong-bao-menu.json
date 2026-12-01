@@ -1,0 +1,71 @@
+{
+  "project": "craft-paper",
+  "slot": "menu",
+  "concept": "thong-bao",
+  "name": "Thông báo",
+  "palette": "heat",
+  "backdrop": {
+    "circle": {
+      "cx": 26,
+      "cy": 27,
+      "r": 18
+    },
+    "star": false
+  },
+  "layers": [
+    {
+      "id": "bell",
+      "origin": "50% 0%",
+      "anim": {
+        "hover": "ring",
+        "press": "shrink",
+        "enter": "swing-in"
+      },
+      "shapes": [
+        {
+          "t": "circle",
+          "cx": 24,
+          "cy": 38,
+          "r": 4,
+          "fill": "d"
+        },
+        {
+          "t": "path",
+          "d": "M24 8c-7 0-11 5-11 12v7l-4 6h30l-4-6v-7c0-7-4-12-11-12z",
+          "fill": "a1"
+        },
+        {
+          "t": "rect",
+          "x": 8,
+          "y": 31,
+          "w": 32,
+          "h": 4,
+          "rx": 2,
+          "fill": "p"
+        }
+      ]
+    },
+    {
+      "id": "badge",
+      "origin": "50% 50%",
+      "anim": {
+        "loop": "heartbeat",
+        "loopOn": "hover",
+        "enter": "pop",
+        "enterDelay": 0.3
+      },
+      "shapes": [
+        {
+          "t": "circle",
+          "cx": 35,
+          "cy": 11,
+          "r": 5,
+          "fill": "a2"
+        }
+      ]
+    }
+  ],
+  "id": "thong-bao-menu",
+  "createdAt": "2026-12-01T08:27:03.792Z",
+  "updatedAt": "2026-12-01T08:27:03.792Z"
+}

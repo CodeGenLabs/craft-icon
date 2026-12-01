@@ -1,0 +1,26 @@
+{
+  "id": "craft-paper",
+  "name": "Craft Paper",
+  "description": "Giấy thủ công vui nhộn: vật thể giấy phẳng, vân giấy, bóng lệch cứng, chuyển động nảy. Toolbar/button dạng nét tròn.",
+  "style": {
+    "name": "Craft Paper",
+    "render": "craft",
+    "renderBySlot": {
+      "toolbar": "line",
+      "button": "line"
+    },
+    "palette": "peach",
+    "palettes": null,
+    "accent1": "yellow",
+    "accent2": "red",
+    "stroke": {
+      "width": 2
+    },
+    "texture": "paper",
+    "shadow": "offset",
+    "motion": "playful",
+    "notes": "Thân thiện, đồ vật như cắt giấy dán sổ tay; màu pastel, 1 điểm nhấn vàng."
+  },
+  "createdAt": "2026-12-01T08:27:03.736Z",
+  "updatedAt": "2026-12-01T08:27:03.736Z"
+}

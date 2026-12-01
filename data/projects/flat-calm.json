@@ -1,0 +1,26 @@
+{
+  "id": "flat-calm",
+  "name": "Flat Calm",
+  "description": "Khối phẳng điềm tĩnh cho dashboard/SaaS: không vân, không bóng, chuyển động mượt biên độ nhỏ.",
+  "style": {
+    "name": "Flat Calm",
+    "render": "flat",
+    "renderBySlot": {
+      "toolbar": "line",
+      "button": "line"
+    },
+    "palette": "info",
+    "palettes": null,
+    "accent1": "yellow",
+    "accent2": "blue",
+    "stroke": {
+      "width": 2
+    },
+    "texture": "none",
+    "shadow": "none",
+    "motion": "calm",
+    "notes": "Gọn gàng, chuyên nghiệp; khối màu phẳng, ít trang trí."
+  },
+  "createdAt": "2026-12-01T08:27:03.804Z",
+  "updatedAt": "2026-12-01T08:27:03.804Z"
+}

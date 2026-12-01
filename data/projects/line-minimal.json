@@ -1,0 +1,26 @@
+{
+  "id": "line-minimal",
+  "name": "Line Minimal",
+  "description": "Toàn bộ dạng nét kiểu Lucide, nét 1.75, chuyển động nhanh gọn.",
+  "style": {
+    "name": "Line Minimal",
+    "render": "line",
+    "renderBySlot": {
+      "toolbar": "line",
+      "button": "line"
+    },
+    "palette": "ink",
+    "palettes": null,
+    "accent1": "yellow",
+    "accent2": "green",
+    "stroke": {
+      "width": 1.75
+    },
+    "texture": "none",
+    "shadow": "none",
+    "motion": "snappy",
+    "notes": "Tối giản, nét đều, căn lưới 24; màu theo chữ."
+  },
+  "createdAt": "2026-12-01T08:27:03.851Z",
+  "updatedAt": "2026-12-01T08:27:03.851Z"
+}

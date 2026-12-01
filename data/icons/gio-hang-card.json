@@ -1,0 +1,159 @@
+{
+  "project": "craft-paper",
+  "slot": "card",
+  "concept": "gio-hang",
+  "name": "Giỏ hàng",
+  "palette": "peach",
+  "backdrop": {
+    "circle": true,
+    "star": {
+      "cx": 18,
+      "cy": 16
+    }
+  },
+  "layers": [
+    {
+      "id": "bag",
+      "origin": "50% 100%",
+      "anim": {
+        "hover": "lift-tilt-left",
+        "enter": "drop",
+        "enterDelay": 0.1
+      },
+      "shapes": [
+        {
+          "t": "rect",
+          "x": 72,
+          "y": 33,
+          "w": 30,
+          "h": 36,
+          "rx": 3,
+          "fill": "m"
+        },
+        {
+          "t": "rect",
+          "x": 72,
+          "y": 30,
+          "w": 30,
+          "h": 36,
+          "rx": 3,
+          "fill": "p"
+        },
+        {
+          "t": "path",
+          "d": "M80 30v-5a7 7 0 0 1 14 0v5",
+          "stroke": "k",
+          "sw": 2.4
+        },
+        {
+          "t": "rect",
+          "x": 79,
+          "y": 42,
+          "w": 16,
+          "h": 5,
+          "rx": 1.5,
+          "fill": "d"
+        }
+      ]
+    },
+    {
+      "id": "items",
+      "origin": "50% 100%",
+      "anim": {
+        "hover": "slide-up",
+        "enter": "pop",
+        "enterDelay": 0.3
+      },
+      "shapes": [
+        {
+          "t": "rect",
+          "x": 33,
+          "y": 26,
+          "w": 13,
+          "h": 13,
+          "rx": 2,
+          "fill": "a2"
+        },
+        {
+          "t": "circle",
+          "cx": 56,
+          "cy": 31,
+          "r": 7.5,
+          "fill": "a1"
+        }
+      ]
+    },
+    {
+      "id": "cart",
+      "origin": "50% 100%",
+      "anim": {
+        "hover": "lift-tilt",
+        "enter": "rise"
+      },
+      "shapes": [
+        {
+          "t": "path",
+          "d": "M8 26h9l6 34",
+          "stroke": "k",
+          "sw": 3.4
+        },
+        {
+          "t": "path",
+          "d": "M20 40h50l-6 26H26z",
+          "fill": "m"
+        },
+        {
+          "t": "path",
+          "d": "M20 37h50l-6 26H26z",
+          "fill": "p"
+        },
+        {
+          "t": "path",
+          "d": "M33 43v14M43 43v14M53 43v14M62 43v12",
+          "stroke": "k2",
+          "sw": 2.4
+        },
+        {
+          "t": "rect",
+          "x": 25,
+          "y": 66,
+          "w": 42,
+          "h": 4,
+          "rx": 2,
+          "fill": "d"
+        },
+        {
+          "t": "circle",
+          "cx": 33,
+          "cy": 77,
+          "r": 5.5,
+          "fill": "d"
+        },
+        {
+          "t": "circle",
+          "cx": 59,
+          "cy": 77,
+          "r": 5.5,
+          "fill": "d"
+        },
+        {
+          "t": "circle",
+          "cx": 33,
+          "cy": 77,
+          "r": 2,
+          "fill": "p"
+        },
+        {
+          "t": "circle",
+          "cx": 59,
+          "cy": 77,
+          "r": 2,
+          "fill": "p"
+        }
+      ]
+    }
+  ],
+  "id": "gio-hang-card",
+  "createdAt": "2026-12-01T08:27:03.793Z",
+  "updatedAt": "2026-12-01T08:27:03.793Z"
+}

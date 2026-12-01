@@ -1,0 +1,278 @@
+{
+  "project": "craft-paper",
+  "slot": "action",
+  "concept": "gui-mail",
+  "name": "Gửi mail",
+  "palette": "info",
+  "accent2": "red",
+  "backdrop": {
+    "circle": {
+      "cx": 26,
+      "cy": 27,
+      "r": 18
+    },
+    "star": false
+  },
+  "layers": [
+    {
+      "id": "back",
+      "origin": "50% 50%",
+      "anim": {},
+      "shapes": [
+        {
+          "t": "rect",
+          "x": 8,
+          "y": 20,
+          "w": 32,
+          "h": 22,
+          "rx": 3,
+          "fill": "d"
+        }
+      ],
+      "states": {
+        "loading": {
+          "loop": "float",
+          "loopDelay": 0.9,
+          "loopDur": 1.2
+        },
+        "done": {
+          "pose": {
+            "tx": 10,
+            "ty": -12
+          },
+          "show": false,
+          "dur": 0.45
+        }
+      }
+    },
+    {
+      "id": "flap-back",
+      "origin": "50% 100%",
+      "anim": {},
+      "shapes": [
+        {
+          "t": "polygon",
+          "points": "8,20.5 24,8 40,20.5",
+          "fill": "m"
+        }
+      ],
+      "states": {
+        "loading": {
+          "pose": {
+            "sy": 0
+          },
+          "dur": 0.22
+        },
+        "done": {
+          "pose": {
+            "sy": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "letter",
+      "origin": "50% 100%",
+      "anim": {
+        "hover": "slide-up"
+      },
+      "shapes": [
+        {
+          "t": "rect",
+          "x": 13,
+          "y": 7,
+          "w": 22,
+          "h": 22,
+          "rx": 1.5,
+          "fill": "p"
+        },
+        {
+          "t": "rect",
+          "x": 16.5,
+          "y": 11,
+          "w": 10,
+          "h": 3,
+          "rx": 1,
+          "fill": "d"
+        },
+        {
+          "t": "rect",
+          "x": 16.5,
+          "y": 16.5,
+          "w": 15,
+          "h": 2,
+          "rx": 1,
+          "fill": "k2"
+        }
+      ],
+      "states": {
+        "loading": {
+          "pose": {
+            "ty": 12
+          },
+          "show": false,
+          "dur": 0.3
+        },
+        "done": {
+          "pose": {
+            "ty": 12
+          },
+          "show": false
+        }
+      }
+    },
+    {
+      "id": "pocket",
+      "origin": "50% 100%",
+      "anim": {
+        "press": "shrink"
+      },
+      "shapes": [
+        {
+          "t": "path",
+          "d": "M8 24L24 34L40 24V41Q40 44 37 44H11Q8 44 8 41Z",
+          "fill": "m"
+        },
+        {
+          "t": "path",
+          "d": "M8 22L24 32L40 22V39Q40 42 37 42H11Q8 42 8 39Z",
+          "fill": "p"
+        }
+      ],
+      "states": {
+        "loading": {
+          "loop": "float",
+          "loopDelay": 0.9,
+          "loopDur": 1.2
+        },
+        "done": {
+          "pose": {
+            "tx": 10,
+            "ty": -12
+          },
+          "show": false,
+          "dur": 0.45
+        }
+      }
+    },
+    {
+      "id": "flap-front",
+      "origin": "50% 0%",
+      "anim": {},
+      "shapes": [
+        {
+          "t": "polygon",
+          "points": "8,21 24,33 40,21",
+          "fill": "p",
+          "stroke": "k2",
+          "sw": 1.2
+        }
+      ],
+      "states": {
+        "init": {
+          "pose": {
+            "sy": 0
+          },
+          "show": false
+        },
+        "loading": {
+          "show": true,
+          "dur": 0.32,
+          "delay": 0.2,
+          "loop": "float",
+          "loopDelay": 0.9,
+          "loopDur": 1.2
+        },
+        "done": {
+          "pose": {
+            "tx": 10,
+            "ty": -12
+          },
+          "show": false,
+          "dur": 0.45
+        }
+      }
+    },
+    {
+      "id": "stamp",
+      "origin": "50% 50%",
+      "anim": {},
+      "shapes": [
+        {
+          "t": "rect",
+          "x": 29.5,
+          "y": 27,
+          "w": 7,
+          "h": 8.5,
+          "rx": 1,
+          "fill": "a2"
+        },
+        {
+          "t": "rect",
+          "x": 31,
+          "y": 28.5,
+          "w": 4,
+          "h": 5.5,
+          "fill": "none",
+          "stroke": "p",
+          "sw": 1
+        }
+      ],
+      "showIn": [
+        "loading",
+        "done"
+      ],
+      "states": {
+        "loading": {
+          "enter": "stamp",
+          "delay": 0.55,
+          "loop": "float",
+          "loopDelay": 0.9,
+          "loopDur": 1.2
+        },
+        "done": {
+          "pose": {
+            "tx": 10,
+            "ty": -12
+          },
+          "show": false,
+          "dur": 0.45
+        }
+      }
+    },
+    {
+      "id": "check",
+      "origin": "50% 50%",
+      "anim": {},
+      "shapes": [
+        {
+          "t": "circle",
+          "cx": 24,
+          "cy": 26,
+          "r": 11,
+          "fill": "d"
+        },
+        {
+          "t": "path",
+          "d": "M18.5 26.5l4 4 7.5-8",
+          "stroke": "p",
+          "sw": 3.2
+        }
+      ],
+      "showIn": [
+        "done"
+      ],
+      "states": {
+        "done": {
+          "enter": "pop",
+          "draw": true,
+          "delay": 0.3,
+          "drawDelay": 0.5
+        }
+      }
+    }
+  ],
+  "id": "gui-mail-action",
+  "createdAt": "2026-12-01T08:27:03.800Z",
+  "updatedAt": "2026-12-01T08:27:03.800Z"
+}

@@ -1,0 +1,68 @@
+{
+  "project": "flat-calm",
+  "slot": "menu",
+  "concept": "tai-khoan",
+  "name": "Tài khoản",
+  "palette": "goal",
+  "backdrop": {
+    "circle": {
+      "cx": 26,
+      "cy": 27,
+      "r": 18
+    },
+    "star": false
+  },
+  "layers": [
+    {
+      "id": "person",
+      "origin": "50% 100%",
+      "anim": {
+        "hover": "lift-tilt",
+        "press": "shrink",
+        "enter": "rise"
+      },
+      "shapes": [
+        {
+          "t": "path",
+          "d": "M9 42c0-8.5 6.7-13.5 15-13.5S39 33.5 39 42z",
+          "fill": "m"
+        },
+        {
+          "t": "path",
+          "d": "M9 40c0-8.5 6.7-13.5 15-13.5S39 31.5 39 40z",
+          "fill": "d"
+        },
+        {
+          "t": "circle",
+          "cx": 24,
+          "cy": 17,
+          "r": 7.5,
+          "fill": "p"
+        }
+      ]
+    },
+    {
+      "id": "badge",
+      "origin": "50% 50%",
+      "anim": {
+        "hover": "star-spin",
+        "loop": "twinkle",
+        "loopOn": "hover",
+        "enter": "pop",
+        "enterDelay": 0.3
+      },
+      "shapes": [
+        {
+          "t": "star",
+          "cx": 37,
+          "cy": 12,
+          "r": 5,
+          "fill": "a1"
+        }
+      ]
+    }
+  ],
+  "id": "tai-khoan-menu-2",
+  "createdAt": "2026-12-01T08:27:03.839Z",
+  "updatedAt": "2026-12-01T08:27:03.839Z"
+}
